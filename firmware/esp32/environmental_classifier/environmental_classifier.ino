@@ -1,6 +1,6 @@
-#define LDR_PIN 34
+#include "model_parameters.h"
 
-const int LIGHT_THRESHOLD = 1191;
+#define LDR_PIN 34
 
 void setup() {
   Serial.begin(115200);
@@ -10,19 +10,20 @@ void setup() {
 
   Serial.println("TINYML ENVIRONMENTAL CLASSIFIER");
   Serial.println("--------------------------------");
-  Serial.println("Model: LDR Decision Tree");
-  Serial.println("Threshold: 1191 ADC");
+  Serial.println("Model: Python-exported Decision Tree");
+  Serial.print("Threshold: ");
+  Serial.println(LIGHT_THRESHOLD);
 }
 
 void loop() {
   int lightValue = analogRead(LDR_PIN);
 
-  String prediction;
+  const char* prediction;
 
   if (lightValue <= LIGHT_THRESHOLD) {
-    prediction = "LOW_LIGHT";
+    prediction = LOW_LIGHT_LABEL;
   } else {
-    prediction = "BASELINE";
+    prediction = BASELINE_LABEL;
   }
 
   Serial.print("Light ADC: ");
