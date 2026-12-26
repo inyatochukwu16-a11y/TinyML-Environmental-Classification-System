@@ -1,0 +1,19 @@
+MODEL: LDR ENVIRONMENTAL CLASSIFIER
+
+Algorithm: Decision Tree
+Input feature: Light_ADC
+Output classes: BASELINE, LOW_LIGHT
+
+Decision threshold: 3119 ADC
+
+Classification:
+Light_ADC <= 3119: LOW_LIGHT
+Light_ADC > 3119: BASELINE
+
+Training samples: 90
+Test samples: 30
+Initial test accuracy: 100%
+
+Note:
+Performance requires further validation using
+independent data collection sessions.
