@@ -56,18 +56,26 @@ The LDR-only model was selected because it achieved the same classification perf
 
 ### Independent Validation
 
-The model was evaluated using a separate dataset collected after training.
+The model was evaluated using a separate dataset collected after training. The validation dataset was subsequently expanded through additional collection runs using the ESP32 data collector.
 
 | Metric | Result |
 |---|---:|
-| Total readings | 114 |
-| BASELINE correctly classified | 39/39 |
-| LOW_LIGHT correctly classified | 75/75 |
+| Total readings | 277 |
+| BASELINE correctly classified | 119/119 |
+| LOW_LIGHT correctly classified | 158/158 |
 | Accuracy | 100% |
+| Precision | 100% |
+| Recall | 100% |
+| F1-score | 100% |
 | Incorrect predictions | 0 |
 
-These results demonstrate successful classification under the tested controlled conditions. They do not establish performance across all lighting environments.
+**Confusion Matrix:**
 
+[[119, 0],
+ [  0, 158]]
+
+
+These results demonstrate successful classification across the recorded validation readings under the tested controlled conditions. They do not establish performance across all lighting environments or hardware configurations. Further independent testing is required to assess broader generalisation.
 ## ESP32 Deployment
 
 The trained classification rule was deployed directly to the ESP32.

@@ -51,7 +51,9 @@ Confusion matrix:
 
 ## 6. Independent Validation
 
-A separate dataset was collected after model training.
+A separate dataset was collected after model training to evaluate the classifier on previously unseen sensor readings.
+
+### Initial Validation
 
 Total validation readings: 114
 
@@ -61,6 +63,36 @@ Total validation readings: 114
 Validation accuracy: 100%
 
 Incorrect predictions: 0
+
+### Expanded Validation
+
+Additional collection sessions were conducted using the ESP32 data collector and the corrected 1 kΩ LDR voltage-divider circuit.
+
+Total validation readings: 277
+
+- BASELINE: 119
+- LOW_LIGHT: 158
+
+Validation accuracy: 100%
+
+Precision: 100%
+
+Recall: 100%
+
+F1-score: 100%
+
+Incorrect predictions: 0
+
+Confusion Matrix:
+
+[[119, 0],
+ [  0, 158]]
+
+### Engineering Assessment
+
+The classifier correctly classified all 277 recorded validation readings.
+
+The observed BASELINE and LOW_LIGHT readings remained separated in the expanded dataset. However, validation across additional lighting environments, hardware configurations and independently collected datasets is still required before claiming generalisation beyond the tested conditions.
 
 ## 7. ESP32 Deployment
 
