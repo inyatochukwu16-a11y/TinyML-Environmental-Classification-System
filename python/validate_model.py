@@ -1,6 +1,8 @@
 
 import pandas as pd
 import joblib
+import os
+
 from sklearn.metrics import (
     accuracy_score,
     classification_report,
@@ -20,22 +22,12 @@ y = df["Label"]
 # Generate predictions
 predictions = model.predict(X)
 
-# Evaluation
-print("\nINDEPENDENT VALIDATION RESULTS")
-print("==============================")
+# Calculate evaluation metrics
+accuracy = accuracy_score(y, predictions)
+report = classification_report(y, predictions)
+matrix = confusion_matrix(y, predictions)
 
-print("Total readings:", len(df))
-
-print("\nAccuracy:")
-print(f"{accuracy_score(y, predictions) * 100:.2f}%")
-
-print("\nClassification Report:")
-print(classification_report(y, predictions))
-
-print("Confusion Matrix:")
-print(confusion_matrix(y, predictions))
-
-# Show incorrect predictions
+# Identify incorrect predictions
 results = df.copy()
 results["Predicted_Label"] = predictions
 
@@ -43,7 +35,46 @@ errors = results[
     results["Label"] != results["Predicted_Label"]
 ]
 
-print("\nINCORRECT PREDICTIONS:")
-print(errors[["Light_ADC", "Label", "Predicted_Label"]])
+# Build validation report
+output = []
 
-print("\nValidation complete.")
+output.append("INDEPENDENT VALIDATION RESULTS")
+output.append("==============================")
+output.append(f"Total readings: {len(df)}")
+
+output.append("\nAccuracy:")
+output.append(f"{accuracy * 100:.2f}%")
+
+output.append("\nClassification Report:")
+output.append(report)
+
+output.append("Confusion Matrix:")
+output.append(str(matrix))
+
+output.append("\nINCORRECT PREDICTIONS:")
+output.append(
+    errors[["Light_ADC", "Label", "Predicted_Label"]].to_string(index=False)
+    if not errors.empty
+    else "No incorrect predictions."
+)
+
+output.append("\nValidation complete.")
+
+# Combine report
+report_text = "\n".join(output)
+
+# Display results
+print(report_text)
+
+# Save report
+os.makedirs("reports", exist_ok=True)
+
+with open(
+    "reports/independent_validation_report.txt",
+    "w",
+    encoding="utf-8"
+) as file:
+    file.write(report_text)
+
+print("\nReport saved successfully:")
+print("reports/independent_validation_report.txt")

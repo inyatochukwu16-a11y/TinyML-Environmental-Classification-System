@@ -1,19 +1,87 @@
-MODEL: LDR ENVIRONMENTAL CLASSIFIER
+# MODEL DEVELOPMENT: LDR ENVIRONMENTAL CLASSIFIER
 
-Algorithm: Decision Tree
-Input feature: Light_ADC
-Output classes: BASELINE, LOW_LIGHT
+## 1. Model Overview
 
-Decision threshold: 3119 ADC
+Algorithm: Decision Tree Classifier  
+Input feature: Light_ADC  
+Output classes: BASELINE, LOW_LIGHT  
+Framework: Scikit-learn  
+Deployment platform: ESP32 DOIT DevKit V1
 
-Classification:
-Light_ADC <= 3119: LOW_LIGHT
-Light_ADC > 3119: BASELINE
+## 2. Dataset
 
-Training samples: 90
-Test samples: 30
-Initial test accuracy: 100%
+Source: ESP32 environmental sensor data collector  
+Training dataset: environmental_data_clean.csv  
+Total training dataset samples: 164
 
-Note:
-Performance requires further validation using
-independent data collection sessions.
+Class distribution:
+- BASELINE: 98 samples
+- LOW_LIGHT: 66 samples
+
+The dataset was cleaned to exclude 30 incorrectly labelled bright-light readings from the LOW_LIGHT class. The original dataset was preserved.
+
+## 3. Model Configuration
+
+Algorithm: Decision Tree  
+Maximum tree depth: 3  
+Input features: Light_ADC  
+Train/test split: 75% / 25%  
+Random state: 42  
+Stratification: Enabled
+
+## 4. Classification Rule
+
+The trained model produced the following decision rule:
+
+- Light_ADC <= 1191: LOW_LIGHT
+- Light_ADC > 1191: BASELINE
+
+The LDR-only model was selected for deployment because it achieved the same evaluation performance as the three-feature model while requiring only one sensor input.
+
+## 5. Initial Model Evaluation
+
+Training samples: 123  
+Test samples: 41  
+Test accuracy: 100%
+
+Confusion matrix:
+
+[[25, 0],
+ [0, 16]]
+
+## 6. Independent Validation
+
+A separate dataset was collected after model training.
+
+Total validation readings: 114
+
+- BASELINE: 39
+- LOW_LIGHT: 75
+
+Validation accuracy: 100%
+
+Incorrect predictions: 0
+
+## 7. ESP32 Deployment
+
+The classification rule was implemented directly on the ESP32.
+
+Sensor input: GPIO34  
+ADC resolution: 12-bit  
+Sampling interval: 2.5 seconds  
+Inference: Local, on-device processing
+
+Hardware tests:
+- Normal lighting: BASELINE — PASS
+- Covered LDR: LOW_LIGHT — PASS
+
+## 8. Engineering Limitations
+
+- The LDR produces raw ADC readings rather than calibrated lux measurements.
+- ADC saturation was observed under very dark conditions.
+- Independent validation covered one new collection session per class.
+- Broader environmental testing is required before claiming general reliability.
+
+## 9. Conclusion
+
+The project demonstrates an end-to-end TinyML workflow involving embedded data acquisition, dataset preparation, machine learning, independent validation and deployment of a classification model on an ESP32.

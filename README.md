@@ -119,7 +119,8 @@ TinyML-Environmental-Classification-System/
 │   └── model_development.txt
 │
 ├── reports/
-│   └── esp32_deployment_test.md
+│   ├── esp32_deployment_test.md
+│   └── independent_validation_report.txt
 │
 ├── plots/
 │   ├── decision_tree.png
